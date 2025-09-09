@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Posts – My Blog{% endblock %}
+{% block content %}
+<p class="opacity-70 mb-4">Welcome to my blog! Here are the latest posts.</p>
+
+<ul class="space-y-4">
+    {% for post in posts %}
+    <li class="p-4 border rounded hover:shadow">
+        <a href="{% url 'post_detail' post.pk %}" class="text-xl font-semibold">
+            {{ post.title }}
+        </a>
+        <p class="text-sm opacity-70">{{ post.created_at|date:"M d, Y" }}</p>
+        <p class="mt-2">{{ post.body|truncatewords:25 }}</p>
+    </li>
+    {% empty %}
+    <li>No posts yet.</li>
+    {% endfor %}
+</ul>
+
+{% if is_paginated %}
+<div class="flex items-center gap-3 mt-6">
+    {% if page_obj.has_previous %}
+    <a class="px-3 py-2 border rounded" href="?page={{ page_obj.previous_page_number }}">Prev</a>
+    {% endif %}
+    <span class="opacity-70">Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+    <a class="px-3 py-2 border rounded" href="?page={{ page_obj.next_page_number }}">Next</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

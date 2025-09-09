@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}New Post – My Blog{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Create Post</h1>
+
+<form method="post" class="space-y-4">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div>
+        <label class="block font-medium">Title</label>
+        {{ form.title }}
+    </div>
+
+    <div>
+        <label class="block font-medium">Body</label>
+        {{ form.body }}
+    </div>
+
+    <button class="px-4 py-2 border rounded">Save</button>
+</form>
+
+<script>
+    // Add Tailwind classes to default widgets (quick + dirty)
+    for (const el of document.querySelectorAll('input, textarea, select')) {
+        el.classList.add('w-full', 'border', 'p-2', 'rounded');
+        if (el.tagName.toLowerCase() === 'textarea') el.classList.add('min-h-[160px]');
+    }
+</script>
+{% endblock %}
